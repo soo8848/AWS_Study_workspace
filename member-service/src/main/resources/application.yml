@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: member-service
+
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://localhost:3306/plantorydb
+    username: ${DB_USERNAME:pldbid}
+    password: ${DB_PASSWORD:pldbpw}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    generate-ddl: false
+
+  cloud:
+    gcp:
+      storage:
+        project-id: logical-voyage-477015-j4
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mappers/*.xml
+
+server:
+  port: 0
+  servlet:
+    session:
+      cookie:
+        same-site: Lax
+
+openapi:
+  nongsaro:
+    key: ${OPENAPI_NONGSARO_KEY}
+
+security:
+  remember-me:
+    key: ${REMEMBER_ME_KEY:dev-test-key}
+
+jwt:
+  issuer: ${JWT_ISSUER:kimjaewook8581@gmail.com}
+  secret: ${JWT_SECRET}
+  access-token-expiration: 1800000
+  refresh-token-expiration: 1209600000
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${spring.cloud.client.hostname}:${random.value}
+  #    instance-id: ${spring.application.name}:${spring.cloud.client.hostname}:${server.port}
+  client:
+    register-with-eureka: true   # Eureka Server ??? Eureka? "?????"? ???? ??
+    fetch-registry: true         # ?? Eureka Server(?? ?????) ??? ???? ??
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:9761/eureka/}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
